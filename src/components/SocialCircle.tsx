@@ -1,17 +1,13 @@
 import { StyleSheet, Text, View } from "react-native";
 import React from "react";
-import SendIcon from "../assets/SendIcon";
+
 import { s } from "react-native-size-matters";
 
-const sendButton = () => {
-  return (
-    <View style={styles.circle}>
-      <SendIcon />
-    </View>
-  );
+const SocialCircle = () => {
+  return;
 };
 
-export default sendButton;
+export default SocialCircle;
 
 const styles = StyleSheet.create({
   circle: {

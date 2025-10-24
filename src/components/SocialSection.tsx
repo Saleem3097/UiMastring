@@ -1,14 +1,18 @@
 import { StyleSheet, Text, View } from "react-native";
-import React from "react";
+import React, { FC, ReactNode } from "react";
 import SocialCircle from "../components/SocialCircle";
 import SendButton from "../components/SendButton";
 import { s } from "react-native-size-matters";
-
-const SocialSection = () => {
+interface SocialSection {
+  title: string;
+  icon: ReactNode;
+}
+const SocialSection: FC<SocialSection> = ({ title, icon }) => {
   return (
     <View style={styles.container}>
-      <SocialCircle />
-      <Text style={styles.text}>Whatsapp</Text>
+      {/* <SocialCircle /> */}
+      <View style={styles.circle}>{icon}</View>;
+      <Text style={styles.text}>{title}</Text>
       <SendButton />
     </View>
   );
@@ -29,5 +33,14 @@ const styles = StyleSheet.create({
     color: "#8083A3",
     marginStart: s(14),
     fontSize: s(12),
+  },
+  circle: {
+    width: s(46),
+    height: s(46),
+    borderRadius: s(23),
+    backgroundColor: "#fff",
+    justifyContent: "center",
+    alignItems: "center",
+    borderWidth: s(1),
   },
 });
