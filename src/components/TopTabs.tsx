@@ -20,6 +20,7 @@ const TopTabs = () => {
               styles.tabButton,
               isActive && { backgroundColor: ACTIVE_BG },
             ]}
+            key={tabName}
           >
             <Text style={isActive ? styles.activeText : styles.inActiveText}>
               {tabName}

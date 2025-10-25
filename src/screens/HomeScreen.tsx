@@ -2,6 +2,7 @@ import { StyleSheet, Text, View } from "react-native";
 import React from "react";
 import { s, vs } from "react-native-size-matters";
 import TopTabs from "../components/TopTabs";
+import Meditation from "../components/Meditation";
 
 const HomeScreen = () => {
   return (
@@ -34,6 +35,7 @@ const HomeScreen = () => {
         Lorem Ipsum is simply dummy text
       </Text>
       <TopTabs />
+      <Meditation />
     </View>
   );
 };
