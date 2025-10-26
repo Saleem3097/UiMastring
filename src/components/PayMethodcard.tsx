@@ -1,16 +1,31 @@
 import { StyleSheet, Text, View } from "react-native";
-import React from "react";
+import React, { FC, ReactNode } from "react";
 import { s, vs } from "react-native-size-matters";
 import { CashIcon } from "../assets/SendIcon";
+import Entypo from "@expo/vector-icons/Entypo";
 
-const PayMethodcard = () => {
+interface PayMethodcardProps {
+  isSelected?: boolean;
+  title: string;
+  icon: ReactNode;
+}
+const PayMethodcard: FC<PayMethodcardProps> = ({
+  isSelected = false,
+  title,
+  icon,
+}) => {
   return (
     <View>
       <View style={{ width: s(85) }}>
-        <View style={styles.card}>
-          <CashIcon style={{}} />
+        {isSelected && (
+          <View style={styles.checkMarkContainer}>
+            <Entypo name="check" size={18} color="#ffff" />
+          </View>
+        )}
+        <View style={[styles.card, isSelected && styles.selectedCardStyles]}>
+          {icon}
         </View>
-        <Text style={styles.label}>Cash</Text>
+        <Text style={styles.label}>{title}</Text>
       </View>
     </View>
   );
@@ -32,5 +47,24 @@ const styles = StyleSheet.create({
     backgroundColor: "#464E5",
     fontSize: s(14),
     fontFamily: "sen",
+  },
+  selectedCardStyles: {
+    backgroundColor: "#ffff",
+    borderWidth: s(2),
+    borderColor: "#FF7622",
+  },
+  checkMarkContainer: {
+    backgroundColor: "#FF7622",
+    height: s(24),
+    width: s(24),
+    borderRadius: s(12),
+    position: "absolute",
+    zIndex: 1,
+    top: s(-10),
+    right: s(0),
+    borderWidth: s(2),
+    borderColor: "#FFFF",
+    justifyContent: "center",
+    alignItems: "center",
   },
 });

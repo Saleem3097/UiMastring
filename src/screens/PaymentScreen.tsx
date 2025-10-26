@@ -32,11 +32,9 @@ const PaymentScreen = () => {
           Payment
         </Text>
       </View>
-      <View>
-        <PayMethodcard />
-        <PayMethodcard />
-        <PayMethodcard />
-        <PayMethodcard />
+      <View style={{ flexDirection: "row" }}>
+        <PayMethodcard title="Cash" />
+        <PayMethodcard title="Card" isSelected={true} />
       </View>
     </View>
   );
