@@ -4,6 +4,7 @@ import { s, vs } from "react-native-size-matters";
 import BackButtons from "../components/BackButtons";
 import PaymentList from "../components/PaymentList";
 import BankCardBox from "../components/BankCardBox";
+import AddButton from "../components/AddButton";
 
 const PaymentScreen = () => {
   return (
@@ -11,8 +12,7 @@ const PaymentScreen = () => {
       style={{
         flex: 1,
         paddingTop: vs(50),
-
-        marginBottom: vs(37),
+        marginBottom: vs(30),
       }}
     >
       <View
@@ -38,6 +38,7 @@ const PaymentScreen = () => {
         <PaymentList />
       </View>
       <BankCardBox />
+      <AddButton />
     </View>
   );
 };

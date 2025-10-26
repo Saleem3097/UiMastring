@@ -11,7 +11,7 @@ const BankCardBox = () => {
         style={{
           fontSize: s(16),
           fontWeight: "bold",
-          marginTop: s(17.8),
+          marginTop: vs(17.8),
           color: "#32343E",
         }}
       >
@@ -36,7 +36,7 @@ export default BankCardBox;
 
 const styles = StyleSheet.create({
   container: {
-    height: s(257),
+    height: s(240),
     width: s(327),
     borderRadius: s(10),
     backgroundColor: "#F7F8F9",
@@ -44,5 +44,6 @@ const styles = StyleSheet.create({
     justifyContent: "center",
     alignItems: "center",
     paddingHorizontal: s(30),
+    marginTop: vs(30),
   },
 });
