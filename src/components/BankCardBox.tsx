@@ -2,11 +2,21 @@ import { StyleSheet, Text, View } from "react-native";
 import React from "react";
 import { s, vs } from "react-native-size-matters";
 import { BankCardBoxIcon } from "../assets/SendIcon";
+import LottieView from "lottie-react-native";
 
 const BankCardBox = () => {
   return (
     <View style={styles.container}>
       <BankCardBoxIcon />
+      {/* <LottieView
+        autoPlay
+        // ref={animation}
+        style={{
+          width: 150,
+          height: 150,
+        }}
+        source={require("../assets/BankCardAnimation.json")}
+      /> */}
       <Text
         style={{
           fontSize: s(16),
@@ -36,7 +46,7 @@ export default BankCardBox;
 
 const styles = StyleSheet.create({
   container: {
-    height: s(240),
+    height: s(260),
     width: s(327),
     borderRadius: s(10),
     backgroundColor: "#F7F8F9",
@@ -44,6 +54,6 @@ const styles = StyleSheet.create({
     justifyContent: "center",
     alignItems: "center",
     paddingHorizontal: s(30),
-    marginTop: vs(30),
+    marginTop: vs(10),
   },
 });
