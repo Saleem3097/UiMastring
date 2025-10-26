@@ -13,3 +13,4 @@ following were the topics learnt :
 8. Ternary operators
 9. Use of lottie animation
 10. useState Hooks
+11. Props passing
