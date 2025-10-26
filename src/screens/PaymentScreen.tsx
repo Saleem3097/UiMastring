@@ -2,7 +2,7 @@ import { StyleSheet, Text, View } from "react-native";
 import React from "react";
 import { s, vs } from "react-native-size-matters";
 import BackButtons from "../components/BackButtons";
-import PayMethodcard from "../components/PayMethodcard";
+import PaymentList from "../components/PaymentList";
 
 const PaymentScreen = () => {
   return (
@@ -10,7 +10,7 @@ const PaymentScreen = () => {
       style={{
         flex: 1,
         paddingTop: vs(50),
-        paddingHorizontal: s(20),
+
         marginBottom: vs(37),
       }}
     >
@@ -19,6 +19,7 @@ const PaymentScreen = () => {
           flexDirection: "row",
           alignContent: "center",
           marginBottom: vs(37),
+          paddingHorizontal: s(20),
         }}
       >
         <BackButtons />
@@ -32,9 +33,8 @@ const PaymentScreen = () => {
           Payment
         </Text>
       </View>
-      <View style={{ flexDirection: "row" }}>
-        <PayMethodcard title="Cash" />
-        <PayMethodcard title="Card" isSelected={true} />
+      <View>
+        <PaymentList />
       </View>
     </View>
   );

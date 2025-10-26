@@ -1,4 +1,4 @@
-import { StyleSheet, Text, View } from "react-native";
+import { StyleSheet, Text, TouchableOpacity, View } from "react-native";
 import React, { FC, ReactNode } from "react";
 import { s, vs } from "react-native-size-matters";
 import { CashIcon } from "../assets/SendIcon";
@@ -8,14 +8,16 @@ interface PayMethodcardProps {
   isSelected?: boolean;
   title: string;
   icon: ReactNode;
+  onPress?: () => void;
 }
 const PayMethodcard: FC<PayMethodcardProps> = ({
-  isSelected = false,
+  isSelected,
   title,
   icon,
+  onPress,
 }) => {
   return (
-    <View>
+    <TouchableOpacity onPress={onPress}>
       <View style={{ width: s(85) }}>
         {isSelected && (
           <View style={styles.checkMarkContainer}>
@@ -27,7 +29,7 @@ const PayMethodcard: FC<PayMethodcardProps> = ({
         </View>
         <Text style={styles.label}>{title}</Text>
       </View>
-    </View>
+    </TouchableOpacity>
   );
 };
 
