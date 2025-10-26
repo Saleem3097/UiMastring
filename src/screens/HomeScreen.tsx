@@ -1,8 +1,9 @@
-import { StyleSheet, Text, View } from "react-native";
+import { FlatList, StyleSheet, Text, View } from "react-native";
 import React from "react";
 import { s, vs } from "react-native-size-matters";
 import TopTabs from "../components/TopTabs";
 import Meditation from "../components/Meditation";
+import { dummyData } from "../data/data";
 
 const HomeScreen = () => {
   return (
@@ -35,7 +36,28 @@ const HomeScreen = () => {
         Lorem Ipsum is simply dummy text
       </Text>
       <TopTabs />
-      <Meditation />
+
+      <FlatList
+        data={dummyData}
+        keyExtractor={(item) => item.id}
+        renderItem={({ item }) => (
+          <Meditation
+            title={item.title}
+            imageURL={item.image}
+            date={item.date}
+          />
+        )}
+        showsVerticalScrollIndicator={false}
+        numColumns={2}
+        columnWrapperStyle={{
+          marginBottom: vs(16),
+          justifyContent: "space-between",
+        }}
+        contentContainerStyle={{
+          paddingBottom: vs(200),
+          paddingTop: vs(24),
+        }}
+      />
     </View>
   );
 };

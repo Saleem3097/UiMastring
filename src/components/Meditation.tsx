@@ -1,13 +1,28 @@
-import { ImageBackground, StyleSheet, Text, View } from "react-native";
-import React from "react";
+import {
+  Dimensions,
+  ImageBackground,
+  StyleSheet,
+  Text,
+  View,
+} from "react-native";
+import React, { FC } from "react";
 import { s, vs } from "react-native-size-matters";
 import { VideoIcon } from "../assets/SendIcon";
 
-const Meditation = () => {
+const phonewidth = Dimensions.get("window").width;
+const cardWidth = (phonewidth - s(16) * 3) / 2;
+
+interface MeditationCardProps {
+  imageURL: String;
+  title: String;
+  date: String;
+}
+
+const Meditation: FC<MeditationCardProps> = ({ imageURL, title, date }) => {
   return (
     <ImageBackground
       source={{
-        uri: "https://cdn.ecuad.ca/assets/events-images/vecteezy_cute-little-boy-meditating-in-the-park-cartoon-illustration.jpg",
+        uri: imageURL,
       }}
       style={styles.imageContainer}
       imageStyle={styles.image}
@@ -17,10 +32,10 @@ const Meditation = () => {
         <Text style={styles.livePageText}>Live</Text>
       </View>
       <View style={styles.cardContent}>
-        <Text style={styles.title}>Meditations</Text>
+        <Text style={styles.title}>{title}</Text>
         <View style={{ flexDirection: "row", alignItems: "center" }}>
           <VideoIcon />
-          <Text style={styles.dateText}>31st Jan - 09:00 am</Text>
+          <Text style={styles.dateText}>{date}</Text>
         </View>
       </View>
     </ImageBackground>
@@ -31,8 +46,8 @@ export default Meditation;
 
 const styles = StyleSheet.create({
   imageContainer: {
-    height: vs(161),
-    width: s(165),
+    height: vs(140),
+    width: cardWidth,
     borderRadius: s(12),
     overflow: "hidden",
   },
