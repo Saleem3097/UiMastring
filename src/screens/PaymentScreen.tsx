@@ -3,6 +3,7 @@ import React from "react";
 import { s, vs } from "react-native-size-matters";
 import BackButtons from "../components/BackButtons";
 import PaymentList from "../components/PaymentList";
+import BankCardBox from "../components/BankCardBox";
 
 const PaymentScreen = () => {
   return (
@@ -36,6 +37,7 @@ const PaymentScreen = () => {
       <View>
         <PaymentList />
       </View>
+      <BankCardBox />
     </View>
   );
 };
